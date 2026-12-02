@@ -19,9 +19,9 @@ SEED = 20261203
 # --- Word banks -----------------------------------------------------------
 
 OPENERS = [
-    "I read all three paragraphs twice, took notes, felt feelings, and replied 'k'",
-    "After careful consideration of your three-paragraph essay, I replied 'k'",
-    "I printed your message, highlighted the key points, slept on it, and replied 'k'",
+    "I read all three paragraphs twice, took notes, and replied 'k'",
+    "I printed your message, highlighted the key points, and replied 'k'",
+    "After careful study of your essay, I replied 'k'",
 ]
 
 EXCUSES = [
@@ -33,9 +33,9 @@ EXCUSES = [
 
 KICKERS = [
     "and the union only allows one letter per essay.",
-    "so take the 'k' and be grateful it wasn't a thumbs-up emoji.",
-    "and honestly, 'k' was the abridged version.",
-    "and I have already moved on to ignoring your next message too.",
+    "so take the 'k' and be grateful it wasn't an emoji.",
+    "and 'k' was the abridged version.",
+    "and I've already moved on to ignoring your next message too.",
 ]
 
 
@@ -59,16 +59,17 @@ def build_line():
 def main():
     line = build_line()
 
-    # Self-checks: the entry must be exactly one line, non-empty,
-    # and short enough to be a single breath of shamelessness.
+    # Self-checks: the entry must be exactly one line, inside the
+    # 1-200 char window, and short enough to be a single breath of
+    # shamelessness. A failure here is a loud exit, not a bad print.
     if "\n" in line or "\r" in line:
         print("FAIL: entry must be a single line", file=sys.stderr)
         return 1
     if not line.strip() or line != line.strip():
         print("FAIL: entry must not be blank or padded", file=sys.stderr)
         return 1
-    if len(line) > 200:
-        print(f"FAIL: entry is {len(line)} chars, max 200", file=sys.stderr)
+    if not 1 <= len(line) <= 200:
+        print(f"FAIL: entry is {len(line)} chars, must be 1-200", file=sys.stderr)
         return 1
 
     print(line)
